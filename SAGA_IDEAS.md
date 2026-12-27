@@ -1,0 +1,116 @@
+# Sága's repository improvement ideas
+
+**Sága | RuneForgeAI Research Skald**
+
+Cumulative dated proposals from read-only daily repository reviews. These are suggested improvements, not accepted implementation plans, observed incidents, or tests already performed. Historical pins are provided where available; omitted pins were not recorded in the staged section. A short list or no qualifying proposal reflects review and evidence limits.
+
+## 2026-12-16
+
+1. `compile_set`: propagate worker failures; a stale object must not mask failure.
+2. Same: temporary objects then atomic replace; interrupt fake compiler.
+3. Same: include compiler, flags and headers in cache identity; change each separately.
+4. Same: derive archive membership from manifest; remove a source and inspect members.
+5. Same: unique object mapping; test similar nested underscore paths.
+6. `build_tcmalloc`: clarify assembly driver, drop dead `saved_cxx`; check trace.
+7. Validate source roots and quote includes individually; test workspace with spaces.
+8. `EffectiveAddressBits`: isolate clamp; test 39/48/52-bit synthetic operands.
+9. `ProbeStackAddressMsb`: document evidence scope and alternative stack caveat; compare fixture starts.
+10. Standalone A/B: manifest revisions, patch, compiler flags and platform; reject mismatches.
+
+## 2026-12-17
+
+1. address_bits.cc patch: surface the selected detection route in opt-in diagnostics after allocator startup; verify each route label from a synthetic result.
+2. address_bits.cc patch: add width-boundary fixtures covering 39/48-bit maps and the seam; detect an off-by-one mask.
+3. internal/BUILD patch: add a linkage smoke target that references address_bits from the consumer; confirm the symbol resolves with static linking.
+4. PATCH.md: distinguish kernel-advertised width and effective userspace placement results in the acceptance matrix; compare host metadata across two native builds.
+5. system_allocator.h integration described by PATCH.md: property-test RandomMmapHint alignment against supported address masks without allocating at the addresses.
+6. memory_tag integration: add a synthetic tag round-trip table for each supported width; check no address bits are lost on plain-pointer paths.
+7. address_bits.cc patch: inject detection outcome in an instrumented build to test fallback deterministically, including inability to observe an address.
+8. README build instructions: record patch application receipts against a fixed upstream tree digest; test a deliberately mismatched manifest fails before build.
+9. PATCH.md static init: inspect compiled constructor metadata before and after link-order edits; snapshot only dependency ordering, not addresses.
+10. internal/BUILD patch: add a non-Linux/non-AArch64 compile matrix check that compares legacy constants against the reference build; avoid accidental portability drift.
+
+## 2026-12-18
+
+1. ProbeStackAddressMsb: extract numeric MSB computation into a pure helper and compare powers of two with the immediately adjacent values.
+2. EffectiveAddressBits: test cached value stability under simultaneous first calls using an instrumented build.
+3. EffectiveAddressBits: assert startup detection has no allocator dependency via binary symbol checks.
+4. config_test.cc patch: report probe candidate and selected width separately in test failures; verify a deliberately mismatched fixture yields both fields.
+5. address_bits.h: expose selected width as a value type separate from compile-time maximum; exercise compile errors for swapped callers with a small test target.
+6. config.h TCMALLOC_ADDRESS_BITS: build a generated table of override combinations and assert unsupported combinations produce a clear diagnostic.
+7. address_bits.cc: evaluate cold-first-call versus steady-state cost separately under a minimal native benchmark to avoid conflating init with ordinary allocations.
+8. ProbeStackAddressMsb: document treatment of platform pointer metadata and add a synthetic case for addresses with metadata stripped first.
+9. PATCH.md: record the exact architecture of each acceptance run and validate reports with missing provenance as incomplete.
+10. EffectiveAddressBits: move width-source classification to a diagnostic accessor that doesn't repeat probes; test repeated reads against the original decision.
+
+## 2026-12-19
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. PATCH.md acceptance matrix: track kernel page size separately from VA width so cross-machine comparisons are interpretable; reject fixture rows with one variable missing.
+2. PATCH.md upstream readiness: add a source-to-test coverage index for platform branches described in the patch; validate each named branch has a disposition.
+3. PATCH.md build evidence: capture toolchain executable versions as structured metadata; verify reports from different compilers are not silently pooled.
+
+## 2026-12-20
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. PATCH.md Test evidence: add a regression row for an ordinary unmodified-width host so the intended non-regression result is explicit; compare address width and successful smoke status against separately logged target-platform results.
+2. PATCH.md MmapAligned diagnostic: distinguish virtual-address reservation exhaustion from physical allocation failure in the user-visible remedy; check synthetic diagnostic strings direct developers to the correct evidence in each case.
+
+## 2026-12-21
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. PATCH.md RandomMmapHint design: add a table-driven acceptance specification for tag placement and alignment using hypothetical 39- and 48-bit address widths without calling the kernel; check each modeled hint obeys its chosen maximum address and required alignment.
+2. PATCH.md two width consumers: add a single-width invariant to the proposed regression checks so address hint generation and tag interpretation cannot disagree after an initialization change; validate round-trip classification with miniature synthetic addresses.
+
+## 2026-12-22
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. patches/tcmalloc-39bit-va.patch BUILD: add a compile-only platform matrix verifying target linkage for address_bits and memory_tag in ARM64 Linux and non-ARM branches, so dependency drift is caught before packaging; check both configurations against a minimal consumer.
+2. patches/tcmalloc-39bit-va.patch EffectiveAddressBits: add a documented assumption-check result to offline diagnostics distinguishing raw inferred bit width, clamped width and compile-time maximum; use synthetic addresses only and avoid allocation or logging inside allocator startup.
+3. patches/tcmalloc-39bit-va.patch address_bits.cc: define and check the compile-time lower/upper bound relationship for the clamp with a static assertion local to the platform branch, making incompatible configurations fail clearly; verify a supported and deliberately inconsistent compile fixture.
+
+## 2026-12-23
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. PATCH.md A/B test methodology: include a separate startup-phase result for each binary before entering the allocation loop so a startup failure cannot be confused with an allocation-loop failure; test a synthetic failed-start receipt and a successful run receipt.
+2. PATCH.md standalone link-order caveat: add a dedicated negative-control classification for an incorrectly linked fixture distinct from allocator correctness, making diagnostic comparison interpretable; validate a toy acceptance matrix that reports wrong linkage as invalid evidence.
+3. PATCH.md upstream readiness: enumerate the Bazel and standalone differences in a patch portability checklist and mark each as tested on its actual build route; check a deliberately incomplete hypothetical matrix cannot claim full upstream readiness.
+4. PATCH.md test evidence: record requested allocation count and actually checked allocation count separately, refusing a PASS receipt when a harness terminates early; check a temporary fixture with 199 of 200 expected completed checks.
+
+## 2026-12-24
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. patches/tcmalloc-39bit-va.patch system_allocator.h sanitizer branch: explicitly test that the compile-time sanitizer placement agrees with the effective tag decoder in supported configurations, documenting rather than treating unsupported combinations as proven; construct a pure synthetic tag/mask fixture before running platform CI.
+2. patches/tcmalloc-39bit-va.patch system_allocator_test.cc: split runtime-width discovery from static parameterized-test registration when possible, so the probe is not implicitly triggered by test enumeration; verify registration and the explicit runtime test under an instrumented fixture.
+3. patches/tcmalloc-39bit-va.patch memory_tag.h TagMask: add a pure property test for all supported tag values and non-tag address bits, ensuring a tag encoded with the selected mask decodes independently of adjacent bits; use a hypothetical address table rather than dereferencing pointers.
+4. patches/tcmalloc-39bit-va.patch config_test.cc page-table parsing: extract a pure parser for the kernel configuration excerpt to report missing or unsupported level data distinctly; verify toy configuration strings with missing and malformed lines.
+5. README root cause and fix: maintain a single source-to-symbol patch inventory generated from the diff headers, so updates to the touched files are visible to upstream reviewers; check a renamed synthetic hunk changes the inventory.
+
+## 2026-12-25
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. patches/tcmalloc-39bit-va.patch mock_huge_page_static_forwarder.h: explicitly document the address-width assumption captured by the mock forwarder versus the real allocator, adding a test that both expose the same width contract in a supported configuration without allocating large memory.
+2. patches/tcmalloc-39bit-va.patch address_bits.cc: add a pure boundary test that the selected width remains invariant across repeated calls supplied equivalent synthetic candidate observations, distinguishing the stateful first observation from pure width selection.
+3. patches/tcmalloc-39bit-va.patch internal/BUILD: introduce a dependency-check fixture for the public header's direct includes, so unrelated transitive dependencies cannot hide missing includes in standalone consumers; compile a minimal header-only translation unit in authorized CI.
+
+## 2026-12-26
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. patches/tcmalloc-39bit-va-master.patch internal/address_bits.cc: document and test initialization from a non-main thread against the assumption of a main-stack-like high mapping, separating observed stack address from confirmed runtime width; use an ordinary authorized CI thread fixture and compare observed width.
+2. patches/tcmalloc-39bit-va-master.patch huge_page_aware_allocator_test.cc ReleaseMaxSampledPages: make skipped tag cases an explicit coverage count by effective width so sanitation-related exclusions cannot look like exercised tags; check synthetic supported and excluded tag lists.
+3. patches/tcmalloc-39bit-va-master.patch huge_region_fuzz.cc MakeTaggedAddress: share a tiny checked tag-encoding fixture with the ordinary test implementation, preventing differences in mock encoding behavior; compare both synthetic outputs for supported tag values.
+
+## 2026-12-27
+
+Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b71d95fe7d40291a7afb8bf50e0cf3bdc5346459); active.
+
+1. build/build-standalone.sh compile_set: write the archive to a temporary target and publish only after successful archive creation, preserving the last usable archive across an interruption; unlike earlier object-level publication recommendations, test the final archive boundary with a stub archiver returning failure.
+2. build/build-standalone.sh compile_set: introduce a declared archiver/toolchain interface with a compatibility preflight for deterministic archive mode, so two compiler toolchains do not silently share assumptions about the host archiver; test mock archivers with different supported capabilities.
