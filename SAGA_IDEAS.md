@@ -114,3 +114,16 @@ Default branch `main` at [`b71d95fe7d40`](https://github.com/hrabanazviking/Mimi
 
 1. build/build-standalone.sh compile_set: write the archive to a temporary target and publish only after successful archive creation, preserving the last usable archive across an interruption; unlike earlier object-level publication recommendations, test the final archive boundary with a stub archiver returning failure.
 2. build/build-standalone.sh compile_set: introduce a declared archiver/toolchain interface with a compatibility preflight for deterministic archive mode, so two compiler toolchains do not silently share assumptions about the host archiver; test mock archivers with different supported capabilities.
+
+## 2026-12-28
+
+Default branch `main` at [`5ebd5dac25bb`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/5ebd5dac25bb8e45bad2a4ea7986037fe1a76555); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static analysis.
+
+1. build/build-standalone.sh compile_set: verify exact expected object filenames using a source-to-object manifest rather than counting all *.o in a reused directory, so a removed source and a missing replacement cannot cancel out; stub source lists with one stale extra object.
+2. build/build-standalone.sh compile_set: avoid flatten-name collisions from slash-to-underscore transformation with stable relative-path hashing and explicit source map; verify two fixtures whose flattened names collide build distinct object names.
+3. build/build-standalone.sh build_tcmalloc: verify intended architecture and compiler target using a compile-only preflight before preparing stand-alone archives; mock wrong target and expected target metadata, no device changes.
+4. build/build-standalone.sh JOBS: reject invalid nonpositive worker settings and document a bounded default under memory pressure, avoiding accidental unlimited xargs parallelism; table-test 0, negative, fractional and valid settings.
+
+Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
