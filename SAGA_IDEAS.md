@@ -127,3 +127,18 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: code/static a
 4. build/build-standalone.sh JOBS: reject invalid nonpositive worker settings and document a bounded default under memory pressure, avoiding accidental unlimited xargs parallelism; table-test 0, negative, fractional and valid settings.
 
 Limitations: Read-only pinned source and cumulative proposal comparison; proposals only; no tests run.
+
+## 2026-12-29
+
+Default branch `main` at [`b0a67214bdf4`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/b0a67214bdf4047354acbff525124a429938d864); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: tests/tcmalloc_va_test.cc.
+
+1. tests/tcmalloc_va_test.cc main: use explicit checked failures independent of assert so optimized builds cannot print PASS after checks are compiled out; compare intentional failing test builds with and without NDEBUG.
+2. tests/tcmalloc_va_test.cc main: validate discovered width before left shift, giving a clear failure instead of undefined behavior for an unexpected width; test a pure limit helper with boundary widths.
+3. tests/tcmalloc_va_test.cc main: explicitly check the large allocation's requested alignment, rather than only the address ceiling and tag; test a pure alignment predicate with aligned and misaligned synthetic integers.
+4. tests/tcmalloc_va_test.cc main: check each sweep allocation's requested 16-byte alignment separately from the high-address test; verify synthetic misalignment is reported by the helper.
+5. tests/tcmalloc_va_test.cc main: include verification of written sentinel bytes prior to free with clear test-case identifiers, strengthening the small touch check; test a deterministic corrupted synthetic buffer.
+6. tests/tcmalloc_va_test.cc main: replace hardcoded diagnostic formatting with portable uintptr_t conversion format to keep address prints correct on supported ABI layouts; compile-check format warnings on intended 64-bit build targets.
+
+Limitations: Static source review only; no tests executed or code changed.
