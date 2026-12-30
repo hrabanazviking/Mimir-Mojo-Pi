@@ -142,3 +142,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: tests/t
 6. tests/tcmalloc_va_test.cc main: replace hardcoded diagnostic formatting with portable uintptr_t conversion format to keep address prints correct on supported ABI layouts; compile-check format warnings on intended 64-bit build targets.
 
 Limitations: Static source review only; no tests executed or code changed.
+
+
+## 2026-12-30
+
+Default branch `main` at [`5d0bc985a2c2`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/5d0bc985a2c26313e4386c2bbb54f1ecbdfdd113); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static review: build/build-standalone.sh, tests/tcmalloc_va_test.cc, PR-NOTES.md; cumulative SAGA_IDEAS.md reviewed. Second sample: patches/tcmalloc-39bit-va.patch exact text.
+
+1. **build/build-standalone.sh compile_set** — Propagate compiler failure from the worker instead of echoing and continuing; do not rely solely on object presence.
+   - Payoff: Failed rebuild of an existing object cannot be reported as successful.
+   - Check: Mock compiler fails when stale object already exists.
+2. **build/build-standalone.sh compile_set** — Use null-delimited source file transport or an explicit array manifest to preserve paths with spaces and quotes.
+   - Payoff: Build remains correct in ordinary unusual checkout paths.
+   - Check: Test synthetic nested paths with spaces and apostrophes.
+3. **build/build-standalone.sh compile_set** — Generate compiler dependency files and compare source/header/toolchain fingerprint before reusing an object.
+   - Payoff: Header-only or flag changes reliably trigger recompilation.
+   - Check: Mock unchanged source but changed included header and changed flags.
+4. **build/build-standalone.sh libabsl_standalone.a cache check** — Replace existence-only library caching with a source/flags/architecture build receipt.
+   - Payoff: A previously present Abseil archive is not assumed compatible with a new build.
+   - Check: Fixture archive with mismatched toolchain metadata.
+5. **build/build-standalone.sh build_tcmalloc** — Distinguish assembly and C++ compiler invocation explicitly instead of relying on the same CXX path while commenting that assembly uses the C driver.
+   - Payoff: Toolchain variants compile the declared source types predictably.
+   - Check: Stub C and C++ compilers and compare selected source extensions.
+6. **build/build-standalone.sh build_tcmalloc** — Accept explicitly selected build targets and reject unknown positional modes before creating output.
+   - Payoff: Operator can request pristine-only or patched-only rebuild without accidental extra work.
+   - Check: Mock target parser with missing, valid, unknown arguments.
+7. **build/build-standalone.sh archive publication** — Emit an auditable manifest for patched versus pristine outputs naming source revision and effective defines.
+   - Payoff: A/B results can prove what each archive represents.
+   - Check: Synthetic two-source build receipts with differing revisions.
+8. **patches/tcmalloc-39bit-va.patch address_bits.cc ProbeStackAddressMsb** — Add a first-call test on a worker stack and separate main-stack comparison in independent processes, recording the observed width rather than assuming the first caller uses the main stack.
+   - Payoff: Tests the cached probe's documented stack-placement assumption without conflating initialization order.
+   - Check: Review independently admitted ordinary process fixtures using equivalent runtime addresses.
+9. **patches/tcmalloc-39bit-va.patch config_test.cc VA_BITS parsing** — Handle end-of-file without terminal newline and require key at a line boundary when extracting the explicit kernel width.
+   - Payoff: Legitimate config fragments are not rejected solely for serialization formatting; unrelated key suffixes are not mistaken for the named field.
+   - Check: Pure synthetic strings with/no trailing newline and a longer unrelated key.
+10. **patches/tcmalloc-39bit-va.patch system_allocator.h random address calculation** — Extract a pure candidate-address arithmetic helper and assert both end-of-range and required alignment properties for ordinary narrow-width synthetic inputs.
+   - Payoff: Makes the changed random mask semantics reviewable without invoking an allocator or consuming memory.
+   - Check: Table-test hypothetical widths 39 and 48, valid sizes and alignment boundaries.
+
+Coverage note: Static patch, shell and C++ test sample only; no compilation, device access or allocator tests performed.
+
