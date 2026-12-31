@@ -183,3 +183,40 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Pinned static
 
 Coverage note: Static patch, shell and C++ test sample only; no compilation, device access or allocator tests performed.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`1f9312833041`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/1f93128330415ce21c591148b3cb11c922e195da); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **build/build-standalone.sh compile_set** — Use collision-free source-to-object identity rather than flattening slash separators
+   - Payoff: Distinct source paths cannot map to same object name
+   - Check: Compare synthetic paths with identical flattened names
+2. **build/build-standalone.sh compile_set** — Build archive from exact expected object list rather than globbing all historical objects
+   - Payoff: Removed sources do not linger in rebuilt archives
+   - Check: Fixture manifest with one removed source and stale old object
+3. **build/build-standalone.sh compile_set** — Publish completed archive by atomic replacement of temporary archive
+   - Payoff: Readers never open a partially produced archive
+   - Check: Inject archiver failure and confirm prior output remains
+4. **build/build-standalone.sh JOBS** — Validate requested positive integer parallelism before launching workers
+   - Payoff: Avoids unintended unlimited or malformed parallel build
+   - Check: Test zero, negative, text, valid positive
+5. **build/build-standalone.sh ROOT** — Resolve explicit root and validate three expected dependency trees before creating output directories
+   - Payoff: Missing setup diagnosed immediately
+   - Check: Check missing source root and valid fixture
+6. **build/build-standalone.sh build_tcmalloc** — Record actual compile-source count by language rather than inferring it from an untyped list
+   - Payoff: Improves exact build receipt interpretation
+   - Check: Synthetic C++ and assembly manifest
+7. **tests/tcmalloc_va_test.cc main** — Add small non-overlapping concurrent-live allocation sweep alongside allocate/free reuse test
+   - Payoff: Exercises address coexistence independent of repeated reuse
+   - Check: Retain limited pointers until all checked then free
+8. **tests/tcmalloc_va_test.cc main** — Include allocations at size-class boundary plus one byte each side
+   - Payoff: Covers rounding behavior not captured by powers-of-two sweep
+   - Check: Run bounded synthetic sizes around 4096 and 65536
+9. **tests/tcmalloc_va_test.cc main** — Make expected kernel VA width an optional explicit scenario parameter and distinguish inferred width from expected width
+   - Payoff: Allows actual comparison to external test manifest
+   - Check: Fixture expected matching and mismatching width
+
+Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
