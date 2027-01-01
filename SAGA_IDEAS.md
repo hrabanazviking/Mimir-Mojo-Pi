@@ -220,3 +220,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Fixture expected matching and mismatching width
 
 Coverage note: 9 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`4f13ca6870dc`](https://github.com/hrabanazviking/Mimir-Mojo-Pi/tree/4f13ca6870dc207cd48dcb6eb040a9fdb0e5e1b6); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **build/build-standalone.sh JOBS** — Toolchain portability: Use a documented fallback for environments lacking nproc with typed explicit worker selection.
+   - Payoff: Improves standalone build portability.
+   - Check: Mock nproc missing and specified JOBS..
+2. **build/build-standalone.sh BUILD DONE** — Build final target receipt: Report each target as built, reused or skipped and include archive verification status.
+   - Payoff: Allows consumers to interpret partial target rebuilds.
+   - Check: Stub cache hits and patched-only selection..
+3. **build/build-standalone.sh compile_set** — Archive reproducibility: Set documented stable member ordering after source mapping and distinguish deterministic format from reproducible compiler output.
+   - Payoff: Improves A/B comparison across source traversal changes.
+   - Check: Stub different enumeration orders with stable archive-member list..
+4. **tests/tcmalloc_va_test.cc main** — Test coverage sizes: Make allocation sweep bounds table-driven and emit covered sizes and repetitions in test summary.
+   - Payoff: Shows actual coverage rather than just success.
+   - Check: Toy pure enumeration check for unique sizes and expected repetitions..
+5. **tests/tcmalloc_va_test.cc main** — Page-stride check: Add optional bounded page-stride touch pattern with guardrail cap distinct from the default startup-oriented first-page touch.
+   - Payoff: Can evaluate page coverage under separately approved fixture workload.
+   - Check: Pure helper test for addresses and cap, no allocations on user system..
+6. **tests/tcmalloc_va_test.cc main** — Failure diagnostics: Add named phase and case identifier to failure output independently from assertion mechanism.
+   - Payoff: Helps locate failing allocation shape in review.
+   - Check: Mock test runner phase failure output..
+7. **tests/tcmalloc_va_test.cc main** — Portable summary: Separate human-readable summary from optional structured result with requested alignments, widths and checked tag counts.
+   - Payoff: Facilitates comparisons without regex parsing.
+   - Check: Synthetic result serialization round trip..
+8. **PATCH.md runtime width design** — Formula reference table: Publish a versioned pure arithmetic table for TagShift/TagMask derived from documented width formulas, with shift cap explicit.
+   - Payoff: Makes reasoning across widths reviewable without hardware probes.
+   - Check: Check 39,47,48-bit arithmetic against documented formulas..
+9. **PATCH.md Test evidence** — Build provenance separation: Use separate fields for actual source patch tree and expected upstream patch revisions.
+   - Payoff: Avoids confusing stand-alone functional subset with canonical full patch.
+   - Check: Synthetic subset and full patch receipt distinction..
+10. **PATCH.md upstream readiness** — Readiness checklist revocation: Assign each remaining readiness item an evidence revision and mark invalidated on upstream base change.
+   - Payoff: Avoids stale proof surviving rebase unnoticed.
+   - Check: Mock prior successful check followed by changed base..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
